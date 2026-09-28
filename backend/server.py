@@ -6,7 +6,7 @@ import re
 import ipaddress
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, EmailStr
+from pydantic import BaseModel, Field, EmailStr, field_validator
 from typing import Optional
 import uuid
 from datetime import datetime, timezone
@@ -33,6 +33,13 @@ class InquiryCreate(BaseModel):
     guests: Optional[int] = Field(default=None, ge=1, le=100000)
     message: str = Field(min_length=1, max_length=3000)
     language: Optional[str] = Field(default=None, max_length=8)
+
+    @field_validator("phone")
+    @classmethod
+    def phone_must_not_contain_letters(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and re.search(r"[a-zA-Z]", v):
+            raise ValueError("phone must not contain letters")
+        return v
 
 
 class Inquiry(InquiryCreate):

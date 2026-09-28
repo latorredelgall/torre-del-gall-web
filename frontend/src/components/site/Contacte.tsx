@@ -141,7 +141,16 @@ export function Contacte() {
                   <input data-testid="inquiry-email-input" required type="email" value={form.email} onChange={set("email")} placeholder={d.contacte.email} aria-label={d.contacte.email} className={inputCls} />
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <input data-testid="inquiry-phone-input" value={form.phone} onChange={set("phone")} placeholder={d.contacte.phone} aria-label={d.contacte.phone} className={inputCls} />
+                  <input
+                    data-testid="inquiry-phone-input"
+                    value={form.phone}
+                    onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value.replace(/[a-zA-Z]/g, "") }))}
+                    inputMode="numeric"
+                    pattern="[0-9+\s()-]*"
+                    placeholder={d.contacte.phone}
+                    aria-label={d.contacte.phone}
+                    className={inputCls}
+                  />
                   <select
                     data-testid="inquiry-event-type-select"
                     value={form.eventType}
