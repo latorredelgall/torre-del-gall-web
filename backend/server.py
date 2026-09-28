@@ -1,5 +1,3 @@
-import asyncio
-from contextlib import asynccontextmanager
 from fastapi import FastAPI, APIRouter
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
@@ -21,18 +19,7 @@ import httpx
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-from lib.db import client, db, ensure_indexes
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    app.state.index_task = asyncio.create_task(ensure_indexes())
-    yield
-    client.close()
-
-
-app = FastAPI(lifespan=lifespan)
+app = FastAPI()
 
 api_router = APIRouter(prefix="/api")
 
@@ -194,7 +181,6 @@ async def root():
 @api_router.post("/inquiries", response_model=Inquiry)
 async def create_inquiry(input: InquiryCreate):
     inquiry = Inquiry(**input.model_dump())
-    await db.inquiries.insert_one(inquiry.model_dump())
     # awaited (not background task): serverless runtimes can freeze after the
     # response, killing fire-and-forget tasks. _notify_inquiry never raises.
     await _notify_inquiry(inquiry)
