@@ -143,6 +143,7 @@ export function Contacte() {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <input
                     data-testid="inquiry-phone-input"
+                    required
                     value={form.phone}
                     onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value.replace(/[a-zA-Z]/g, "") }))}
                     inputMode="numeric"
@@ -153,6 +154,7 @@ export function Contacte() {
                   />
                   <select
                     data-testid="inquiry-event-type-select"
+                    required
                     value={form.eventType}
                     onChange={set("eventType")}
                     aria-label={d.contacte.eventType}
@@ -165,7 +167,7 @@ export function Contacte() {
                   </select>
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <input data-testid="inquiry-date-input" value={form.date} onChange={set("date")} placeholder={d.contacte.datePlaceholder} aria-label={d.contacte.date} className={inputCls} />
+                  <input data-testid="inquiry-date-input" required value={form.date} onChange={set("date")} placeholder={d.contacte.datePlaceholder} aria-label={d.contacte.date} className={inputCls} />
                   <input data-testid="inquiry-guests-input" type="number" min={1} value={form.guests} onChange={set("guests")} placeholder={d.contacte.guests} aria-label={d.contacte.guests} className={inputCls} />
                 </div>
                 <textarea
